@@ -19,14 +19,14 @@ Installing applies the theme right away. To switch back to it later, run
 `omarchy theme set lanternfall`; to uninstall it, run
 `omarchy theme remove lanternfall`.
 
-Or clone it anywhere and symlink it in — see *Working on it* below.
+Or clone it anywhere and symlink it in. See [Working on it](#working-on-it) below.
 
 ## Palette
 
 | Role | Hex | |
 |---|---|---|
 | background | `#12101f` | terminals, bar, popups, menus |
-| foreground | `#b4aecb` | all body text — 8.80:1 on background |
+| foreground | `#b4aecb` | all body text, 8.80:1 on background |
 | accent | `#c07b55` | borders, shortcuts, selected rows |
 | selection | `#2b2846` | text selection, btop meters |
 | muted | `#544e73` | ANSI bright-black, dividers |
@@ -45,7 +45,7 @@ as Omarchy's theming docs require for a dark theme.
 | `colors.toml` | the palette Omarchy uses to render its installed app templates |
 | `hyprland.lua` | border gradient + a warm shadow on the focused window |
 | `shell.{menu,launcher,tooltip,lock}.toml` | per-section shell overrides |
-| `backgrounds/` | a palette-derived gradient (see *Backgrounds* below) |
+| `backgrounds/` | a palette-derived gradient (see [Backgrounds](#backgrounds) below) |
 | `icons.theme` | `Yaru-purple-dark` |
 | `preview.png` | theme-switcher tile |
 | `unlock.png` | Plymouth boot splash and SDDM logo |
@@ -54,8 +54,8 @@ as Omarchy's theming docs require for a dark theme.
 ## Backgrounds
 
 This repo ships only `3-lanternfall-void.png`, a plain gradient generated from the
-palette. The theme was designed against a piece of pixel-art — a night canyon lit
-by paper lanterns — but that is someone else's work and is not redistributed here.
+palette. The theme was designed against a piece of pixel art (a night canyon lit
+by paper lanterns), but that is someone else's work and is not redistributed here.
 
 To use it, find a dark pixel-art wallpaper you like and drop it in:
 
@@ -68,7 +68,7 @@ omarchy theme bg set ~/.config/omarchy/backgrounds/lanternfall/1-lanternfall.png
 
 Cycle through personal and bundled backgrounds with `Super + Ctrl + Space`.
 
-If your wallpaper is a JPEG of pixel art, it is probably damaged — JPEG smears hard
+If your wallpaper is a JPEG of pixel art, it is probably damaged, because JPEG smears hard
 pixel edges into thousands of intermediate colors. Find the native grid by
 round-tripping (`-filter point` down by N and back up; lowest RMSE wins), then:
 
@@ -78,7 +78,7 @@ magick wall.jpg -statistic median 3x3 -filter point -resize <native>! \
 ```
 
 Use `median` + point sampling rather than `-filter Box -resize`: Box's support
-window is wider than the exact block, so it blends neighbouring native pixels and
+window is wider than the exact block, so it blends neighboring native pixels and
 destroys the intentional dithering most pixel art uses for gradients.
 
 ## Caveats
@@ -90,7 +90,7 @@ lives in `colors.toml`), but not the window shadows.
 
 **`shell.*.toml` overrides replace their whole section, they don't merge.** Each
 file here restates the complete section. The hex values in them are frozen copies
-of `colors.toml` — re-sync them if you change the palette.
+of `colors.toml`. Re-sync them if you change the palette.
 
 ## Working on it
 
@@ -99,7 +99,7 @@ with a `.git` inside is treated as somebody else's theme and staged under
 restrictions; a symlink is not.
 
 ```bash
-git clone <this-repo> ~/Projects/omarchy-lanternfall-theme
+git clone https://github.com/LizinDev/omarchy-lanternfall-theme.git ~/Projects/omarchy-lanternfall-theme
 ln -s ~/Projects/omarchy-lanternfall-theme ~/.config/omarchy/themes/lanternfall
 omarchy theme set lanternfall
 ```
@@ -111,18 +111,18 @@ contrast reading.
 ## Credits
 
 The palette was sampled from a scene in **Mark J. Ferrari's** *Seize the Day*
-series — 8-bit colour-cycling and palette-shifting art drawn in Deluxe Paint II
+series: 8-bit color-cycling and palette-shifting art drawn in Deluxe Paint II
 between 1994 and 1996 for Seize The Day & Realtime Associates. His archive is at
 <https://www.markferrari.com/image-archives>.
 
 **His images are copyright © Mark J. Ferrari and explicitly marked "do not
-redistribute", so none of that artwork is in this repository.** There is no
-wallpaper here, and `preview.png` is a palette specimen rather than a crop of the
-image. What this theme carries is a colour palette derived from the scene and then
-hand-tuned for contrast and hue separation — the wallpaper itself you should get
-from the artist's own archive.
+redistribute", so none of that artwork is in this repository.** None of his
+artwork ships here, and `preview.png` is a palette specimen rather than a crop of the
+image. What this theme carries is a color palette derived from the scene and then
+hand-tuned for contrast and hue separation. Get the wallpaper itself from the
+artist's own archive.
 
-If you like this palette, go look at his work. The colour-cycling pieces are worth
+If you like this palette, go look at his work. The color-cycling pieces are worth
 your time in motion, which a static theme cannot convey.
 
 ## License
